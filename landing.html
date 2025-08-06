@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansh Gangwar - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- tsParticles library -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <!-- Animate.css for text animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-color: #61dafb;
+            --secondary-color: #282c34;
+            --text-color: #f5f5f5;
+            --dark-bg: #121212;
+            --light-bg: #1a1a1a;
+            --gray-text: #b3b3b3;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #121212, #1a1a1a, #282c34, #1e2a3a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-color);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        #tsparticles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        .welcome-text {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards;
+            animation-delay: 0.5s;
+            text-shadow: 0 0 20px rgba(97, 218, 251, 0.5);
+            background: linear-gradient(45deg, var(--primary-color), #4dc0e6, var(--primary-color));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 2s ease forwards, textShimmer 3s ease-in-out infinite;
+            animation-delay: 0.5s, 2s;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--gray-text);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards;
+            animation-delay: 1s;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards;
+            animation-delay: 1.5s;
+        }
+
+        .continue-btn {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, transparent, rgba(97, 218, 251, 0.1));
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .continue-btn:hover {
+            background: linear-gradient(135deg, var(--primary-color), #4dc0e6);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(97, 218, 251, 0.4);
+        }
+
+        .continue-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            z-index: -1;
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .continue-btn:hover::before {
+            opacity: 1;
+            animation: shimmerEffect 1.5s infinite;
+        }
+
+        .social-preview {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(97, 218, 251, 0.1);
+            border: 2px solid rgba(97, 218, 251, 0.3);
+            border-radius: 50%;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(97, 218, 251, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards, bounce 2s infinite;
+            animation-delay: 2.5s, 4s;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-icon {
+            position: absolute;
+            color: var(--primary-color);
+            opacity: 0.1;
+            animation: floatIcon 20s infinite linear;
+        }
+
+        .floating-icon:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            font-size: 2rem;
+            animation-delay: 0s;
+        }
+
+        .floating-icon:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            font-size: 1.5rem;
+            animation-delay: 5s;
+        }
+
+        .floating-icon:nth-child(3) {
+            bottom: 30%;
+            left: 15%;
+            font-size: 1.8rem;
+            animation-delay: 10s;
+        }
+
+        .floating-icon:nth-child(4) {
+            top: 30%;
+            right: 20%;
+            font-size: 2.2rem;
+            animation-delay: 15s;
+        }
+
+        /* Animations */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes textShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes shimmerEffect {
+            0% { transform: rotate(45deg) translateX(-100%); }
+            100% { transform: rotate(45deg) translateX(100%); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes floatIcon {
+            0% { 
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.1;
+            }
+            50% { 
+                opacity: 0.3;
+            }
+            100% { 
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .content {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .subtitle {
+                margin-bottom: 2rem;
+                padding: 0 1rem;
+            }
+
+            .continue-btn {
+                padding: 1rem 2rem;
+                min-width: 180px;
+            }
+
+            .social-preview {
+                gap: 0.8rem;
+                margin-top: 1.5rem;
+            }
+
+            .social-link {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+
+            .scroll-indicator {
+                bottom: 1rem;
+                font-size: 1.2rem;
+            }
+
+            .floating-icon {
+                display: none; /* Hide floating icons on mobile for better performance */
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .content {
+                padding: 0.5rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+            }
+
+            .subtitle {
+                margin-bottom: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .continue-btn {
+                padding: 0.8rem 1.5rem;
+                min-width: 160px;
+                font-size: 1rem;
+            }
+
+            .social-preview {
+                gap: 0.6rem;
+                margin-top: 1rem;
+            }
+
+            .social-link {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media screen and (min-width: 1200px) {
+            .welcome-text {
+                font-size: 4.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.8rem;
+            }
+
+            .continue-btn {
+                padding: 1.5rem 3rem;
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Landscape orientation adjustments */
+        @media screen and (max-height: 600px) and (orientation: landscape) {
+            .content {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .welcome-text {
+                font-size: clamp(1.5rem, 4vw, 2.5rem);
+                margin-bottom: 0.5rem;
+            }
+
+            .subtitle {
+                font-size: clamp(0.8rem, 2vw, 1.2rem);
+                margin-bottom: 1.5rem;
+            }
+
+            .cta-container {
+                gap: 1rem;
+            }
+
+            .social-preview {
+                margin-top: 1rem;
+            }
+
+            .scroll-indicator {
+                bottom: 0.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* High DPI displays */
+        @media screen and (min-resolution: 2dppx) {
+            .welcome-text {
+                text-shadow: 0 0 30px rgba(97, 218, 251, 0.6);
+            }
+        }
+
+        /* Reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles container -->
+    <div id="tsparticles"></div>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <i class="floating-icon fas fa-code"></i>
+        <i class="floating-icon fas fa-laptop-code"></i>
+        <i class="floating-icon fas fa-database"></i>
+        <i class="floating-icon fas fa-mobile-alt"></i>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <div class="logo">
+            <i class="fas fa-code"></i> Ansh Gangwar
+        </div>
+        
+        <h1 class="welcome-text">Welcome to my Portfolio</h1>
+        
+        <p class="subtitle">
+            Computer Science Student & Full Stack Developer<br>
+            Passionate about creating innovative solutions through technology
+        </p>
+
+        <div class="cta-container">
+            <a href="index.html" class="continue-btn">
+                <span>Explore My Work</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <div class="social-preview">
+                <a href="#" class="social-link" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="social-link" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="social-link" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="#" class="social-link" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </div>
+
+    <script>
+        // Initialize tsParticles with responsive configuration
+        tsParticles.load("tsparticles", {
+            fpsLimit: 60,
+            fullScreen: { enable: false },
+            particles: {
+                number: {
+                    value: window.innerWidth < 768 ? 40 : 80, // Fewer particles on mobile
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: "#61dafb"
+                },
+                shape: {
+                    type: "circle"
+                },
+                opacity: {
+                    value: 0.5,
+                    random: true,
+                    animation: {
+                        enable: true,
+                        speed: 1,
+                        minimumValue: 0.1,
+                        sync: false
+                    }
+                },
+                size: {
+                    value: window.innerWidth < 768 ? 2 : 3, // Smaller particles on mobile
+                    random: true,
+                    animation: {
+                        enable: true,
+                        speed: 2,
+                        minimumValue: 0.1,
+                        sync: false
+                    }
+                },
+                links: {
+                    enable: true,
+                    distance: window.innerWidth < 768 ? 100 : 150, // Shorter links on mobile
+                    color: "#61dafb",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: window.innerWidth < 768 ? 1 : 2, // Slower movement on mobile
+                    direction: "none",
+                    random: false,
+                    straight: false,
+                    outMode: "out",
+                    attract: {
+                        enable: false,
+                        rotateX: 600,
+                        rotateY: 1200
+                    }
+                }
+            },
+            interactivity: {
+                detectsOn: "canvas",
+                events: {
+                    onHover: {
+                        enable: !window.matchMedia("(max-width: 768px)").matches, // Disable hover on mobile
+                        mode: "grab"
+                    },
+                    onClick: {
+                        enable: true,
+                        mode: "push"
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 140,
+                        links: {
+                            opacity: 1
+                        }
+                    },
+                    push: {
+                        quantity: window.innerWidth < 768 ? 2 : 4 // Fewer particles added on mobile
+                    }
+                }
+            },
+            detectRetina: true
+        });
+
+        // Handle window resize for responsive particles
+        window.addEventListener('resize', () => {
+            // Reload particles with new configuration based on screen size
+            setTimeout(() => {
+                tsParticles.load("tsparticles", {
+                    fpsLimit: 60,
+                    fullScreen: { enable: false },
+                    particles: {
+                        number: {
+                            value: window.innerWidth < 768 ? 40 : 80,
+                            density: {
+                                enable: true,
+                                value_area: 800
+                            }
+                        },
+                        color: {
+                            value: "#61dafb"
+                        },
+                        shape: {
+                            type: "circle"
+                        },
+                        opacity: {
+                            value: 0.5,
+                            random: true,
+                            animation: {
+                                enable: true,
+                                speed: 1,
+                                minimumValue: 0.1,
+                                sync: false
+                            }
+                        },
+                        size: {
+                            value: window.innerWidth < 768 ? 2 : 3,
+                            random: true,
+                            animation: {
+                                enable: true,
+                                speed: 2,
+                                minimumValue: 0.1,
+                                sync: false
+                            }
+                        },
+                        links: {
+                            enable: true,
+                            distance: window.innerWidth < 768 ? 100 : 150,
+                            color: "#61dafb",
+                            opacity: 0.4,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: window.innerWidth < 768 ? 1 : 2,
+                            direction: "none",
+                            random: false,
+                            straight: false,
+                            outMode: "out"
+                        }
+                    },
+                    interactivity: {
+                        detectsOn: "canvas",
+                        events: {
+                            onHover: {
+                                enable: !window.matchMedia("(max-width: 768px)").matches,
+                                mode: "grab"
+                            },
+                            onClick: {
+                                enable: true,
+                                mode: "push"
+                            },
+                            resize: true
+                        },
+                        modes: {
+                            grab: {
+                                distance: 140,
+                                links: {
+                                    opacity: 1
+                                }
+                            },
+                            push: {
+                                quantity: window.innerWidth < 768 ? 2 : 4
+                            }
+                        }
+                    },
+                    detectRetina: true
+                });
+            }, 100);
+        });
+
+        // Add smooth scroll behavior for the continue button
+        document.querySelector('.continue-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Add a fade out effect before navigation
+            document.body.style.transition = 'opacity 0.5s ease';
+            document.body.style.opacity = '0';
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500);
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                document.querySelector('.continue-btn').click();
+            }
+        });
+    </script>
+</body>
+</html>
