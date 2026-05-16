@@ -462,10 +462,11 @@
         </p>
 
         <div class="cta-container">
-            <a href="index.html" class="continue-btn">
-                <span>Explore My Work</span>
-                <i class="fas fa-arrow-right"></i>
-            </a>
+        
+<a href="main.html" class="continue-btn">
+    <span>Explore My Work</span>
+    <i class="fas fa-arrow-right"></i>
+</a>
 
             <div class="social-preview">
                 <a href="#" class="social-link" title="GitHub">
@@ -666,13 +667,10 @@
         // Add smooth scroll behavior for the continue button
         document.querySelector('.continue-btn').addEventListener('click', function(e) {
             e.preventDefault();
-            
-            // Add a fade out effect before navigation
             document.body.style.transition = 'opacity 0.5s ease';
             document.body.style.opacity = '0';
-            
             setTimeout(() => {
-                window.location.href = 'index.html';
+                window.location.href = 'main.html';
             }, 500);
         });
 
